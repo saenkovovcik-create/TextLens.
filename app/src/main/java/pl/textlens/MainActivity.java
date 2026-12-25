@@ -1,7 +1,9 @@
 package pl.textlens;
 
-import android.app.Activity;
-import android.content.Intent;
+import androidx.activity.ComponentActivity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.ViewGroup;
@@ -11,12 +13,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.graphics.Typeface;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 
 import com.google.mlkit.vision.common.InputImage;
-import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
@@ -24,7 +22,7 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
-public class MainActivity extends Activity {
+public class MainActivity extends ComponentActivity {
     private TextView resultView;
     private Button copyButton, saveButton;
     private String recognizedText = "";
